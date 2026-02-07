@@ -1,0 +1,39 @@
+const jwt = require('jsonwebtoken');
+
+/**
+ * Generate JWT token
+ */
+const generateToken = (payload) => {
+  return jwt.sign(payload, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  });
+};
+
+/**
+ * Verify JWT token
+ */
+const verifyToken = (token) => {
+  try {
+    return jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Extract token from Authorization header
+ */
+const extractToken = (req) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    return authHeader.substring(7);
+  }
+  return null;
+};
+
+module.exports = {
+  generateToken,
+  verifyToken,
+  extractToken,
+};
+
